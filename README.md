@@ -161,7 +161,7 @@ HousePricePredictorModel/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/HousePricePredictorModel.git
+git clone https://github.com/coder-1017/HousePricePredictorModel.git
 ```
 
 Navigate to the project directory:
@@ -219,6 +219,6 @@ This project is developed for educational and portfolio purposes. The dataset is
 
 ---
 
-**Author:** YOUR NAME
+**Author:** RAHUL M NAIR
 
 **Project:** Bangalore House Price Prediction

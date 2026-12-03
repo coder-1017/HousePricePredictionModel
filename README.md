@@ -106,6 +106,45 @@ The final XGBoost log-target model achieved the following cross-validation resul
 
 The final model achieved a mean validation R² of **0.9421**, with a standard deviation of **0.0030** across five folds.
 
+## Actual vs Predicted Prices
+
+The following visualization compares the actual house prices against the prices predicted by the final XGBoost model on the test dataset.
+
+![Actual vs Predicted House Prices](images/Actual%20v%20Predicted.png)
+
+**Observations:**
+- The model demonstrates strong predictive performance across most of the dataset.
+- Predictions are generally closer to actual prices for low- and mid-priced properties.
+- Prediction errors tend to increase for higher-priced properties.
+- Some expensive properties are underestimated by the model.
+
+## Feature Importance Analysis
+
+The following visualization illustrates the top 20 most important features used by the final XGBoost model for predicting house prices.
+
+![XGBoost Feature Importance](images/top_20_feature_importance.png)
+
+### Key Takeaways
+
+- **Total area is the dominant feature:** `total_sqft_clean` has the highest feature importance score of approximately 0.305, followed by `bhk` at approximately 0.140. Together, they account for approximately 44.5% of the normalized feature-importance scores.
+
+- **Maintenance costs matter:** `maintenance_monthly_clean` ranks among the most important features, with an importance score of approximately 0.063.
+
+- **Amenities contribute to predictions:** `amen_cauvery_water` is the highest-ranking individual amenity, with an importance score of approximately 0.043.
+
+- **Location plays an important role:** Features representing zones and localities, including Central, Indiranagar, and Koramangala, contribute to the model's predictions.
+
+- **Property characteristics influence predictions:** Property type, carpet area, and distance to the nearest metro also appear among the important features.
+
+### Technical Observations
+
+- Feature importance was extracted from the trained XGBoost estimator.
+- Numerical, categorical, and binary features were processed using a Scikit-learn `ColumnTransformer`.
+- Correlated features may share importance, affecting their individual rankings.
+- Feature importance represents the model's reliance on a feature, not causation or the direction of its effect.
+
+**Note:** These observations describe patterns learned from the synthetic dataset used in this project. They should not be interpreted as established trends in the real Bangalore real estate market.
+
 ## Final Model
 
 The selected model is an XGBoost Regressor trained on the logarithmically transformed target variable.

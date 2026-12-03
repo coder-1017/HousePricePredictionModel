@@ -1,141 +1,133 @@
-# Bangalore House Price Predictor
+# Bangalore House Price Prediction
 
-A machine learning project that predicts residential property prices in Bangalore, India, using property characteristics such as location, property type, area, configuration, amenities, building age, and proximity to metro stations.
+A Machine Learning project that predicts residential property prices in Bangalore using property characteristics, location information, amenities, and other relevant features.
 
-The project covers the end-to-end machine learning workflow, from data cleaning and feature engineering to model training, evaluation, serialization, and API development.
+## Project Overview
 
-## Project Objectives
+The objective of this project is to develop a machine learning model capable of predicting Bangalore residential property prices based on various property attributes.
 
-- Analyze and clean a real-estate dataset.
-- Perform exploratory data analysis (EDA).
-- Engineer meaningful features for price prediction.
-- Train and compare multiple regression models.
-- Evaluate model performance using appropriate regression metrics.
-- Develop a prediction API using FastAPI.
-- Make house price predictions using property details.
+The project follows an end-to-end machine learning workflow, including data exploration, data cleaning, feature engineering, model development, hyperparameter tuning, model evaluation, and model serialization.
+
+The final model uses **XGBoost with a log-transformed target variable** to improve prediction performance.
 
 ## Dataset
 
-**File:** `bangalore_housing_dirty.csv`
+- **Dataset:** `bangalore_housing_dirty.csv`
+- **Number of records:** 5,000
+- **Target variable:** `price_lakhs`
+- **Geographical focus:** Bangalore, India
 
-The dataset contains 5,000 records with information about residential properties in Bangalore.
-
-Important features include:
+The dataset contains property-related information such as:
 
 - Locality and zone
-- Property type
-- Configuration (BHK)
+- Property type and configuration
 - Total area and carpet area
-- Bathrooms and balconies
+- Number of bathrooms and balconies
 - Floor information
 - Furnishing status
-- Building age
-- Facing direction
-- Availability status
-- Distance to nearest metro station
-- Maintenance charges
+- Property age
+- Availability
+- Distance to the nearest metro
+- Monthly maintenance
 - Amenities
-- Property price
 
-**Target variable:** `price_lakhs`
+**Dataset note:** This project uses a synthetic dataset created for machine learning practice. Consequently, the model's performance should not be interpreted as evidence of real-world Bangalore property-price prediction accuracy.
 
-Property prices are expressed in lakhs of Indian rupees.
+## Project Workflow
 
-> **Dataset limitation:** The dataset is synthetic. Model performance demonstrates how the machine learning workflow performs on this generated dataset and should not be interpreted as verified real-world Bangalore property price accuracy.
-
-## Machine Learning Workflow
-
-### 1. Data Cleaning
-
-- Removed the property ID from the modelling features.
-- Removed duplicate records.
-- Handled missing values.
-- Cleaned inconsistent area measurements.
-- Corrected maintenance charge values.
-- Handled invalid building age values.
-- Identified structural missing values for plots.
+### 1. Data Exploration and Cleaning
+- Inspected dataset structure and data types.
+- Identified missing values and inconsistent entries.
+- Examined duplicates and anomalous values.
+- Cleaned and standardized property attributes.
+- Removed irrelevant identifiers.
 
 ### 2. Feature Engineering
 
-Created additional features, including:
+Created additional features to improve the model's ability to learn property-price relationships.
 
-- `total_sqft_clean`
-- `carpet_ratio`
-- `amenity_count`
-- `floor_no`
-- `total_floors`
-- `floor_ratio`
-- `bhk`
-- `is_studio`
-- `is_rk`
-- `has_study`
-- `is_ready`
-- `is_immediate`
-- `is_uc_undated`
-
-Additional transformations included logarithmic transformations of selected numerical features.
+Examples include:
+- BHK extraction from property configuration.
+- Area conversion into square feet.
+- Maintenance cost per square foot.
+- Amenity indicators and amenity count.
+- Floor number and floor ratio.
+- Property availability indicators.
+- Balcony-related indicators.
+- Carpet area ratio.
+- Building age cleaning.
 
 ### 3. Data Preprocessing
+- Handled missing numerical values using median imputation.
+- Handled missing categorical values using constant imputation.
+- Applied StandardScaler to numerical features.
+- Applied OneHotEncoder to categorical features.
+- Preserved binary features.
+- Used a ColumnTransformer and Scikit-learn Pipeline.
 
-Used Scikit-learn preprocessing pipelines.
+### 4. Model Development
 
-- Median imputation for numerical features.
-- Standard scaling for continuous numerical features.
-- Missing-value indicators.
-- Constant-value imputation for categorical features.
-- One-hot encoding for categorical variables.
-- Passthrough for binary features.
-
-### 4. Model Training
-
-The following regression algorithms were evaluated:
+The following models were developed and evaluated:
 
 - Linear Regression
 - Random Forest Regressor
 - XGBoost Regressor
 
-Hyperparameter tuning and cross-validation were performed to improve model performance.
+Hyperparameter tuning was performed on the XGBoost model to improve predictive performance.
 
 ### 5. Model Evaluation
 
-The models were evaluated using:
-
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R-squared (R²)
-- Five-fold cross-validation
+The final model was trained using a logarithmic transformation of the target variable (`log1p`), with predictions converted back to the original price scale using `expm1`.
 
 ## Model Performance
 
-The best-performing model was XGBoost trained using a logarithmically transformed target variable.
+### Model Comparison
 
-| Metric | Test Result |
-|---|---:|
-| MAE | 29.62 lakhs |
-| RMSE | 52.49 lakhs |
-| R² | 0.9395 |
+| Model | Test MAE (₹ Lakhs) | Test RMSE (₹ Lakhs) | Test R² |
+|---|---:|---:|---:|
+| Linear Regression | 45.34 | 73.48 | 0.8814 |
+| Random Forest | 40.91 | 70.89 | 0.8896 |
+| XGBoost Baseline | 31.55 | 58.65 | 0.9244 |
+| Tuned XGBoost | 31.11 | 58.68 | 0.9243 |
+| **XGBoost (Log Target)** | **29.62** | **52.49** | **0.9395** |
 
-Five-fold cross-validation results:
+### 5-Fold Cross-Validation
+
+The final XGBoost log-target model achieved the following cross-validation results:
 
 | Metric | Result |
 |---|---:|
-| Mean Validation MAE | 29.70 lakhs |
-| Mean Validation RMSE | 52.00 lakhs |
+| Mean Training MAE | 15.33 |
+| Mean Validation MAE | 29.70 |
+| Mean Training RMSE | 26.13 |
+| Mean Validation RMSE | 52.00 |
 | Mean Validation R² | 0.9421 |
 | Validation R² Standard Deviation | 0.0030 |
 
-The model predictions are transformed back to the original price scale using the inverse logarithmic transformation.
+The final model achieved a mean validation R² of **0.9421**, with a standard deviation of **0.0030** across five folds.
 
-**Note:** These are results on a synthetic dataset and do not establish real-world predictive accuracy.
+## Final Model
+
+The selected model is an XGBoost Regressor trained on the logarithmically transformed target variable.
+
+The complete preprocessing and prediction pipeline was serialized using Joblib.
+
+**Saved model:**
+
+`models/bangalore_house_price_model.pkl`
+
+The serialized pipeline includes:
+- Numerical preprocessing
+- Categorical preprocessing
+- Binary feature handling
+- Trained XGBoost Regressor
+
+Feature engineering is performed before passing data into the pipeline.
 
 ## Project Structure
 
 ```text
 HousePricePredictorModel/
-│
-├── app/
-│   ├── __init__.py
-│   └── main.py
 │
 ├── data/
 │   └── bangalore_housing_dirty.csv
@@ -153,66 +145,80 @@ HousePricePredictorModel/
 
 ## Technologies Used
 
-- **Python** – Programming language
-- **Pandas** – Data manipulation
-- **NumPy** – Numerical computing
-- **Matplotlib / Seaborn** – Data visualization
-- **Scikit-learn** – Preprocessing, model evaluation and machine learning
-- **XGBoost** – Gradient boosting regression
-- **Joblib** – Model serialization
-- **Google Colab** – Model development and API development
-- **FastAPI** – API development
-- **VS Code** – Project organization and development
-
-## Model Deployment
-
-The trained preprocessing and XGBoost model pipeline is saved using Joblib.
-
-```text
-models/bangalore_house_price_model.pkl
-```
-
-The planned FastAPI application will:
-
-1. Accept property details as input.
-2. Validate incoming data.
-3. Pass the input through the saved preprocessing and prediction pipeline.
-4. Return the predicted property price in lakhs.
-
-API development and testing are being carried out in Google Colab.
+- Python
+- Google Colab
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- XGBoost
+- Joblib
+- Jupyter Notebook
 
 ## Installation
 
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/YOUR_USERNAME/HousePricePredictorModel.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd HousePricePredictorModel
 ```
 
-Create and activate a virtual environment:
+Install the dependencies:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Install dependencies:
+## Running the Project
+
+Open the Jupyter Notebook:
 
 ```bash
-python -m pip install -r requirements.txt
+jupyter notebook
 ```
+
+Navigate to:
+
+`notebooks/house_price_model.ipynb`
+
+The notebook contains the complete workflow, from initial data exploration to final model evaluation and serialization.
+
+## Key Learnings
+
+Through this project, I gained practical experience in:
+
+- Data cleaning and preprocessing.
+- Exploratory Data Analysis.
+- Feature engineering.
+- Handling missing and anomalous values.
+- Building Scikit-learn preprocessing pipelines.
+- Comparing regression algorithms.
+- Hyperparameter tuning.
+- Logarithmic target transformation.
+- Cross-validation and model evaluation.
+- Model serialization using Joblib.
 
 ## Future Improvements
 
-- Complete FastAPI implementation.
-- Add input validation and error handling.
-- Test API endpoints using Swagger UI.
-- Build a simple frontend for price prediction.
-- Explore additional regression models.
-- Improve performance using more representative real-world property data.
-- Deploy the API to a cloud platform.
+- Train and validate the model using real-world Bangalore property data.
+- Explore additional location-based features.
+- Investigate model explainability using SHAP.
+- Improve generalization through additional data and feature selection.
+- Experiment with other gradient boosting algorithms.
 
-## Author
+## Disclaimer
 
-Developed as an end-to-end machine learning project focused on residential property price prediction in Bangalore, India.
+This project is developed for educational and portfolio purposes. The dataset is synthetic, and the predictions are not intended for actual property valuation, investment decisions, or real estate transactions.
+
+---
+
+**Author:** YOUR NAME
+
+**Project:** Bangalore House Price Prediction

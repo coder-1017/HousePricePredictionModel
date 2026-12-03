@@ -166,20 +166,24 @@ Feature engineering is performed before passing data into the pipeline.
 ## Project Structure
 
 ```text
-HousePricePredictorModel/
+HousePricePredictionModel/
 │
 ├── data/
 │   └── bangalore_housing_dirty.csv
+│
+├── images/
+│   ├── Actual v Predicted.png
+│   └── top_20_feature_importance.png
 │
 ├── models/
 │   └── bangalore_house_price_model.pkl
 │
 ├── notebooks/
-│   └── house_price_model.ipynb
+│   └── HousePredictionModel.ipynb
 │
-├── requirements.txt
+├── .gitignore
 ├── README.md
-└── .gitignore
+└── requirements.txt
 ```
 
 ## Technologies Used
@@ -200,13 +204,13 @@ HousePricePredictorModel/
 Clone the repository:
 
 ```bash
-git clone https://github.com/coder-1017/HousePricePredictorModel.git
+git clone https://github.com/coder-1017/HousePricePredictionModel.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd HousePricePredictorModel
+cd HousePricePredictionModel
 ```
 
 Install the dependencies:

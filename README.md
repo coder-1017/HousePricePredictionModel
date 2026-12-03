@@ -229,7 +229,7 @@ jupyter notebook
 
 Navigate to:
 
-`notebooks/house_price_model.ipynb`
+`notebooks/HousePredictionModel.ipynb`
 
 The notebook contains the complete workflow, from initial data exploration to final model evaluation and serialization.
 
